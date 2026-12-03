@@ -120,7 +120,7 @@ in
     # Configuration files for development tools
     home.file.".config/tmux".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/tmux";
     home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/nvim";
-    home.file.".config/wezterm" = lib.mkIf isDarwin {source = config.lib.file.mkOutOfStoreSymlink "${configDir}/wezterm";};
+    home.file.".config/wezterm".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/wezterm";
     home.file.".config/ghostty" = lib.mkIf isDarwin {source = config.lib.file.mkOutOfStoreSymlink "${configDir}/ghostty";};
     home.file.".config/hammerspoon" = lib.mkIf isDarwin {source = config.lib.file.mkOutOfStoreSymlink "${configDir}/hammerspoon";};
 

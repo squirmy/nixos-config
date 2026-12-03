@@ -124,6 +124,9 @@ in
     home.file.".config/ghostty" = lib.mkIf isDarwin {source = config.lib.file.mkOutOfStoreSymlink "${configDir}/ghostty";};
     home.file.".config/hammerspoon" = lib.mkIf isDarwin {source = config.lib.file.mkOutOfStoreSymlink "${configDir}/hammerspoon";};
 
+    # XDG Base Directory spec: user-local binaries (e.g. cursor agent installed via curl)
+    home.sessionPath = ["$HOME/.local/bin"];
+
     # Colorize ls on macos
     home.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {CLICOLOR = "1";};
   }

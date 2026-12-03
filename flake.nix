@@ -146,6 +146,7 @@
           github.identities.squirmy.pubkey = ''
             sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHCLOWFkP2PPSxQ3KjCHe2BJTEVfPJ+aQJ6YRMbQeGafAAAABHNzaDo= ssh:
           '';
+          ninetofive.enable = true;
           ssh.enable = true;
           terminal.enable = true;
           yubikey.enable = true;

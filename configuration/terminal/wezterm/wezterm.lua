@@ -2,16 +2,20 @@
 -- https://github.com/theopn/dotfiles/blob/main/wezterm/wezterm.lua
 
 local wezterm = require('wezterm')
+package.path = wezterm.config_dir .. '/?.lua;' .. wezterm.config_dir .. '/?/init.lua;' .. package.path
 local k = require('utils/keys')
 local act = wezterm.action
 
 local config = wezterm.config_builder()
 
 -- Start wezterm up directly in wsl
-if wezterm.target_triple == 'x86_64-pc-windows-msvc' then config.default_domain = 'WSL:NixOS' end
-
--- Required until this issue is fixed: https://github.com/wez/wezterm/issues/5990
-config.front_end = 'WebGpu'
+if wezterm.target_triple == 'x86_64-pc-windows-msvc' then
+  config.default_domain = 'WSL:NixOS'
+  config.front_end = 'WebGpu'
+else
+  -- Required until this issue is fixed: https://github.com/wez/wezterm/issues/5990
+  config.front_end = 'WebGpu'
+end
 
 config.color_scheme = 'Snazzy (Gogh)'
 

@@ -12,6 +12,7 @@ local config = wezterm.config_builder()
 if wezterm.target_triple == 'x86_64-pc-windows-msvc' then
   config.default_domain = 'WSL:NixOS'
   config.front_end = 'WebGpu'
+  config.prefer_egl = true
 else
   -- Required until this issue is fixed: https://github.com/wez/wezterm/issues/5990
   config.front_end = 'WebGpu'

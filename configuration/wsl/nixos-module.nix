@@ -9,6 +9,9 @@ lib.mkIf config.squirmy.wsl.enable {
   wsl.usbip.enable = true;
   wsl.wslConf.interop.appendWindowsPath = false;
 
+  # Allow dynamically linked binaries (e.g. cursor agent) to run on NixOS
+  programs.nix-ld.enable = true;
+
   environment.systemPackages = [
     pkgs.gnumake
     pkgs.gcc

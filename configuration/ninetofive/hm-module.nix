@@ -10,7 +10,6 @@ lib.mkIf config.squirmy.ninetofive.enable {
   # https://www.drawio.com
   home.packages = [
     pkgs.drawio
-    pkgs.code-cursor
     pkgs.dotnet-sdk_11
   ];
 }
